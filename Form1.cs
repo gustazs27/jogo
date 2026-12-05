@@ -13,21 +13,28 @@ namespace jogo
 
         private void InitializeComponent()
         {
-            this.Text = "Jogo";
-            this.StartPosition = FormStartPosition.CenterScreen;
-            this.FormBorderStyle = FormBorderStyle.FixedSingle;
-            this.Size = new Size(900, 600);
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.BackColor = Color.FromArgb(240, 228, 235);
+            Text = "Jogo - Meninas Super Poderosas";
+            StartPosition = FormStartPosition.CenterScreen;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            ClientSize = new Size(900, 600);
+            MaximizeBox = false;
+            BackColor = Color.FromArgb(240, 228, 235);
 
             var titulo = new Label
             {
-                Text = "JOGO DE (A DEFINIR)",
+                Text = "MENINAS SUPER PODEROSAS",
                 Font = new Font("Impact", 36, FontStyle.Bold),
                 ForeColor = Color.Black,
                 AutoSize = true,
-                Location = new Point(150, 60)
+                Location = new Point(155, 80)
+            };
+
+            var subtitulo = new Label
+            {
+                Text = "Derrote os inimigos e alcance 100 pontos!",
+                Font = new Font("Arial", 16, FontStyle.Regular),
+                AutoSize = true,
+                Location = new Point(245, 165)
             };
 
             var botaoJogar = new Button
@@ -38,21 +45,20 @@ namespace jogo
                 BackColor = Color.FromArgb(250, 245, 248),
                 ForeColor = Color.FromArgb(30, 30, 50),
                 FlatStyle = FlatStyle.Flat,
-                Location = new Point(320, 250)
+                Location = new Point(320, 280)
             };
-
             botaoJogar.FlatAppearance.BorderColor = Color.Gray;
             botaoJogar.FlatAppearance.BorderSize = 2;
-
             botaoJogar.Click += (s, e) =>
             {
-                var telaPersonagens = new Form2();
+                var telaPersonagens = new Form2(this);
                 telaPersonagens.Show();
-                this.Hide();
+                Hide();
             };
 
-            this.Controls.Add(titulo);
-            this.Controls.Add(botaoJogar);
+            Controls.Add(titulo);
+            Controls.Add(subtitulo);
+            Controls.Add(botaoJogar);
         }
     }
 }
