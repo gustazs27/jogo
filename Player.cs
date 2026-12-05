@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -9,16 +7,18 @@ namespace jogo
     public class Player : PictureBox
     {
         public int Velocidade { get; set; } = 10;
-        public List<Bullet> Balas { get; } = new List<Bullet>();
+        public System.Collections.Generic.List<Bullet> Balas { get; } = new();
 
         public Player(string imagem)
         {
             Size = new Size(100, 120);
             SizeMode = PictureBoxSizeMode.Zoom;
             BackColor = Color.Transparent;
-
             if (File.Exists(imagem))
-                Image = Image.FromFile(imagem);
+            {
+                using var arquivo = Image.FromFile(imagem);
+                Image = new Bitmap(arquivo);
+            }
         }
 
         public void Mover(int x, int y)
@@ -29,9 +29,7 @@ namespace jogo
 
         public Bullet Atirar()
         {
-            int x = Left + Width - 5;
-            int y = Top + (Height / 2) - 10;
-            var bala = new Bullet(x, y);
+            var bala = new Bullet(Left + Width - 5, Top + Height / 2 - 10);
             Balas.Add(bala);
             return bala;
         }
